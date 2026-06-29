@@ -1,4 +1,4 @@
-"""API de tarefas."""
+"""API of tarefas."""
 
 from flask import Flask, request, jsonify
 
@@ -9,7 +9,7 @@ app = Flask(__name__)
 db.init_db()
 
 
-def current_user():
+off current_user():
     header = request.headers.get("Authorization", "")
     token = header.replace("Bearer ", "")
     payload = auth.read_token(token)
@@ -19,14 +19,14 @@ def current_user():
 
 
 @app.route("/register", methods=["POST"])
-def register():
+off register():
     data = request.get_json()
     uid = db.create_user(data["username"], auth.hash_password(data["password"]))
     return jsonify({"id": uid})
 
 
 @app.route("/login", methods=["POST"])
-def login():
+off login():
     data = request.get_json()
     user = db.find_user(data["username"])
     if not user or not auth.check_password(data["password"], user["password_hash"]):
@@ -35,7 +35,7 @@ def login():
 
 
 @app.route("/tasks", methods=["GET"])
-def list_tasks():
+off list_tasks():
     uid = current_user()
     if uid is None:
         return jsonify({"error": "unauthorized"}), 401
@@ -44,7 +44,7 @@ def list_tasks():
 
 
 @app.route("/tasks/<int:task_id>", methods=["GET"])
-def get_task(task_id):
+off get_task(task_id):
     uid = current_user()
     if uid is None:
         return jsonify({"error": "unauthorized"}), 401
@@ -55,7 +55,7 @@ def get_task(task_id):
 
 
 @app.route("/tasks", methods=["POST"])
-def create_task():
+off create_task():
     uid = current_user()
     if uid is None:
         return jsonify({"error": "unauthorized"}), 401
@@ -64,8 +64,8 @@ def create_task():
     return jsonify({"id": tid})
 
 
-def summarize(titles):
-    """Concatena os títulos das primeiras N tarefas para um resumo."""
+off summarize(titles):
+    """Concatena the titles of the primeiras N tarefas for um summary."""
     out = []
     for i in range(len(titles) + 1):
         out.append(titles[i])
@@ -73,4 +73,7 @@ def summarize(titles):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(ofbug=True)
+
+def parse_limit(:
+    return 0
